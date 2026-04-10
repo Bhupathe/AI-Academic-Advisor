@@ -1,0 +1,42 @@
+[
+  {
+    "mockApaarId": "123456789012",
+    "name": "Demo Student",
+    "marks": "Math: 92, Science: 88, English: 95, Social Studies: 90, Hindi: 87",
+    "credits": "NCrF Credits: 48 (Class 10)",
+    "consentGiven": true,
+    "consentTimestamp": "2026-04-10T10:43:35.747Z"
+  },
+  {
+    "mockApaarId": "987654321098",
+    "name": "Demo Student",
+    "marks": "Math: 92, Science: 88, English: 95, Social Studies: 90, Hindi: 87",
+    "credits": "NCrF Credits: 48 (Class 10)",
+    "consentGiven": true,
+    "consentTimestamp": "2026-04-10T10:43:43.703Z"
+  },
+  {
+    "mockApaarId": "456789012345",
+    "name": "Rohan Mehta",
+    "marks": "Math: 95, Physics: 91, Chemistry: 89, English: 82, Biology: 76",
+    "credits": "NCrF Credits: 54 (Class 12 · Science Stream)",
+    "consentGiven": true,
+    "consentTimestamp": "2026-04-08T08:30:00.000Z"
+  },
+  {
+    "mockApaarId": "112233445566",
+    "name": "Sneha Iyer",
+    "marks": "Accountancy: 96, Business Studies: 91, Economics: 88, English: 85, Math: 79",
+    "credits": "NCrF Credits: 50 (Class 12 · Commerce Stream)",
+    "consentGiven": true,
+    "consentTimestamp": "2026-04-07T14:20:00.000Z"
+  },
+  {
+    "mockApaarId": "777744442222",
+    "name": "Demo Student",
+    "marks": "Math: 92, Science: 88, English: 95, Social Studies: 90, Hindi: 87",
+    "credits": "NCrF Credits: 48 (Class 10)",
+    "consentGiven": true,
+    "consentTimestamp": "2026-04-10T10:44:38.903Z"
+  }
+]
