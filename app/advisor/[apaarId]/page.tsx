@@ -1,0 +1,18 @@
+import { getStudentByApaarId } from '@/lib/students';
+import { notFound, redirect } from 'next/navigation';
+import AdvisorClient from '@/components/advisor-client';
+
+export default async function AdvisorPage({ params }: { params: Promise<{ apaarId: string }> }) {
+  const { apaarId } = await params;
+  const student = await getStudentByApaarId(apaarId);
+
+  if (!student) {
+    notFound();
+  }
+
+  if (!student.consent_given) {
+    redirect('/');
+  }
+
+  return <AdvisorClient student={student} />;
+}
