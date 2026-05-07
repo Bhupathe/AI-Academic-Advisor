@@ -2,10 +2,10 @@ import { getStudentByApaarId, StudentRecord } from '@/lib/students';
 import { notFound, redirect } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { GraduationCap, Award, BookOpen, ChevronRight, TrendingUp } from 'lucide-react';
+import { GraduationCap, Award, BookOpen, ChevronRight, TrendingUp, FileText } from 'lucide-react';
 import Link from 'next/link';
 import AcademicRadarChart from '@/components/academic-radar-chart';
-import UserMenu from '@/components/user-menu';
+import SyncStudentName from '@/components/sync-student-name';
 
 function parseMarks(marksString: string) {
   const subjectMarks: Record<string, number> = {};
@@ -71,21 +71,8 @@ export default async function Dashboard({ params }: { params: Promise<{ apaarId:
   const { sslcAvg, pucAvg } = aggregateAcademicData(student.academic_history);
 
   return (
-    <div className="min-h-screen bg-slate-50/50">
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              <div className="bg-blue-600 p-2 rounded-lg">
-                <GraduationCap className="text-white w-6 h-6" />
-              </div>
-              <h1 className="text-xl font-bold text-slate-900">EduMentor AI</h1>
-            </div>
-            <UserMenu name={student.name} apaarId={student.mock_apaar_id} />
-          </div>
-        </div>
-      </header>
-
+    <div className="min-h-screen">
+      <SyncStudentName apaarId={apaarId} name={student.name} />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <section className="bg-linear-to-r from-blue-600 to-green-600 rounded-3xl p-8 text-white shadow-xl">
           <div className="max-w-2xl">
@@ -119,14 +106,50 @@ export default async function Dashboard({ params }: { params: Promise<{ apaarId:
             </CardContent>
           </Card>
 
-          <Link href={`/advisor/${apaarId}`} className="md:col-span-1">
+          <Link href={`/dashboard/${apaarId}/marks`} className="md:col-span-1">
             <Button className="w-full h-full py-6 bg-white hover:bg-slate-50 text-blue-600 border-2 border-dashed border-blue-200 hover:border-blue-400 rounded-2xl flex flex-col items-center justify-center space-y-2 transition-all group">
               <div className="bg-blue-50 p-3 rounded-full group-hover:bg-blue-100 transition-colors">
-                <ChevronRight className="w-6 h-6" />
+                <FileText className="w-6 h-6" />
               </div>
-              <span className="font-bold text-lg text-slate-900">Get AI Advisor Now</span>
+              <span className="font-bold text-lg text-slate-900">View Detailed Marks</span>
             </Button>
           </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <Link href={`/advisor/${apaarId}`} className="group">
+            <div className="h-full p-6 bg-linear-to-br from-blue-500 to-blue-700 rounded-2xl text-white shadow-lg hover:shadow-xl transition-all flex flex-col justify-between">
+               <div>
+                  <h3 className="text-xl font-bold mb-2">AI Academic Advisor</h3>
+                  <p className="text-blue-100 text-sm">Get personalized career guidance and study tips based on your performance.</p>
+               </div>
+               <div className="mt-6 flex items-center text-sm font-semibold">
+                  Start Conversation <ChevronRight className="ml-1 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+               </div>
+            </div>
+          </Link>
+
+          <Card className="border-none shadow-sm ring-1 ring-slate-200">
+             <CardHeader className="pb-2">
+                <CardTitle className="text-lg font-bold">Quick Stats</CardTitle>
+             </CardHeader>
+             <CardContent>
+                <div className="space-y-4">
+                   <div className="flex justify-between items-center">
+                      <span className="text-sm text-slate-500">Total Credits</span>
+                      <span className="font-bold text-slate-900">{student.credits.split(':')[1]?.trim() || student.credits}</span>
+                   </div>
+                   <div className="flex justify-between items-center">
+                      <span className="text-sm text-slate-500">Stream</span>
+                      <span className="font-bold text-slate-900">{student.stream || 'General'}</span>
+                   </div>
+                   <div className="flex justify-between items-center">
+                      <span className="text-sm text-slate-500">Location</span>
+                      <span className="font-bold text-slate-900">{student.state}</span>
+                   </div>
+                </div>
+             </CardContent>
+          </Card>
         </div>
 
         <section className="space-y-6">

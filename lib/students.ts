@@ -12,7 +12,9 @@ export interface StudentRecord {
   class_level: string;
   stream: string | null;
   school_name: string;
+  school_location: string | null;
   college_name: string | null;
+  college_location: string | null;
   academic_history: AcademicRecord[];
   credits: string;
   consent_given: boolean;

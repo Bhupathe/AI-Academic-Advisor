@@ -7,7 +7,7 @@ import { ShieldCheck } from 'lucide-react';
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-linear-to-br from-blue-50 to-green-50 p-6">
+    <main className="flex min-h-[calc(100vh-64px)] items-center justify-center p-6">
       <Card className="w-full max-w-md border-none shadow-xl ring-1 ring-black/5">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
