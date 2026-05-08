@@ -207,10 +207,10 @@ export async function getAIAdvice(apaarId: string, userQuery: string, history: {
     if (!student) throw new Error('Student not found');
 
     const modelsToTry = [
+        'gemini-2.5-flash-lite',
         "gemini-2.0-flash-lite",
         "gemini-2.0-flash",
-        "gemini-1.5-flash",
-        'gemini-2.5-flash-lite'
+        //"gemini-1.5-flash",
     ];
 
     // Build academic text blob by iterating over history array
