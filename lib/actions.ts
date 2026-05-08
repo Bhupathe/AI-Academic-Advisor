@@ -160,6 +160,48 @@ export async function addMessage(conversationId: string, role: 'user' | 'assista
   return data;
 }
 
+export async function saveFullConversation(studentApaarId: string, messages: { role: 'user' | 'assistant', content: string }[]) {
+  if (messages.length === 0) return null;
+
+  const supabase = await createClient();
+  
+  // Use the first user message as the title, or a default
+  const firstUserMsg = messages.find(m => m.role === 'user');
+  const title = firstUserMsg ? (firstUserMsg.content.slice(0, 40) + (firstUserMsg.content.length > 40 ? '...' : '')) : 'New Conversation';
+
+  // 1. Create conversation
+  const { data: conversation, error: convError } = await supabase
+    .from('conversations')
+    .insert({ student_apaar_id: studentApaarId, title })
+    .select()
+    .single();
+
+  if (convError) {
+    console.error('Error saving conversation:', JSON.stringify(convError, null, 2));
+    throw convError;
+  }
+
+  // 2. Add all messages
+  const messagesToInsert = messages.map(msg => ({
+    conversation_id: conversation.id,
+    role: msg.role,
+    content: msg.content
+  }));
+
+  const { error: msgError } = await supabase
+    .from('messages')
+    .insert(messagesToInsert);
+
+  if (msgError) {
+    console.error('Error saving messages:', JSON.stringify(msgError, null, 2));
+    // We already created the conversation, so we might want to delete it if messages fail
+    // but for now we'll just throw.
+    throw msgError;
+  }
+
+  return conversation;
+}
+
 export async function getAIAdvice(apaarId: string, userQuery: string, history: { role: string, content: string }[] = []) {
     const student = await getStudentByApaarId(apaarId);
     if (!student) throw new Error('Student not found');

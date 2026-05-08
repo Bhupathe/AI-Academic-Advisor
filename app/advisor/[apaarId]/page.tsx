@@ -1,6 +1,7 @@
 import { getStudentByApaarId } from '@/lib/students';
 import { notFound, redirect } from 'next/navigation';
 import AdvisorClient from '@/components/advisor-client';
+import { getConversations } from '@/lib/actions';
 
 export default async function AdvisorPage({ params }: { params: Promise<{ apaarId: string }> }) {
   const { apaarId } = await params;
@@ -14,5 +15,7 @@ export default async function AdvisorPage({ params }: { params: Promise<{ apaarI
     redirect('/');
   }
 
-  return <AdvisorClient student={student} />;
+  const prevConversations = await getConversations(apaarId);
+
+  return <AdvisorClient student={student} initialConversations={prevConversations} />;
 }
